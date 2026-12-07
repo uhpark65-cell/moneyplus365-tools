@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<!-- saved from url=(0047)file:///C:/Users/PC/Downloads/printer-cost.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프린터 구매 및 유지비 비교 계산기</title>
+<style>
+body {font-family:system-ui,sans-serif;line-height:1.6;margin:20px auto;padding:0 12px;max-width:760px;color:#24313b}
+fieldset,details {border:1px solid #c5ced5;border-radius:8px;padding:12px;margin:12px 0}
+label {display:block;margin:8px 0} input {width:100%;box-sizing:border-box;padding:8px;border:1px solid #aaa;border-radius:4px;font:inherit}
+.grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+summary {cursor:pointer;font-weight:bold} table {width:100%;border-collapse:collapse} td,th {border:1px solid #ccc;padding:8px;text-align:left;overflow-wrap:anywhere} th {background:#eef2f5} button {padding:10px 18px;font:inherit} .note {font-size:.9rem;color:#52606a}
+@media(max-width:420px){.grid{grid-template-columns:1fr}td,th{padding:5px}}
+</style>
+</head>
+<body>
+<h1>프린터 구매 및 유지비 비교 계산기</h1>
+<p class="note">초기값은 검토용 가정입니다. 실제 구매가격과 제조사 출력량으로 변경하세요.</p>
+<form id="form">
+<fieldset><legend>인쇄 조건</legend><div class="grid">
+<label>월 흑백 인쇄량 (면)<input id="b" type="number" min="0" step="1" value="50" required=""></label>
+<label>월 컬러 인쇄량 (면)<input id="c" type="number" min="0" step="1" value="0" required=""></label>
+<label>사용기간 (년)<input id="y" type="number" min="1" max="10" step="1" value="3" required=""></label>
+<label>용지 1장 가격 (원)<input id="paper" type="number" min="0" value="10" required=""></label>
+<label>양면 인쇄하는 면의 비율 (%)<input id="duplex" type="number" min="0" max="100" value="0" required=""></label>
+</div></fieldset>
+<details><summary>제품별 구매가격 및 소모품 정보 변경</summary><div id="models"><fieldset><legend>일반 잉크젯</legend><div class="grid"><label>본체 가격 (원)<input type="number" id="m0_0" min="0" step="1" value="54190" required=""></label><label>검정 소모품 가격 (원)<input type="number" id="m0_1" min="0" step="1" value="35000" required=""></label><label>기본 흑백 출력량 (면)<input type="number" id="m0_2" min="0" step="1" value="240" required=""></label><label>교체용 흑백 출력량 (면)<input type="number" id="m0_3" min="1" step="1" value="240" required=""></label><label>컬러 소모품 가격 (원)<input type="number" id="m0_4" min="0" step="1" value="41000" required=""></label><label>기본 컬러 출력량 (면)<input type="number" id="m0_5" min="0" step="1" value="200" required=""></label><label>교체용 컬러 출력량 (면)<input type="number" id="m0_6" min="1" step="1" value="200" required=""></label><label>기타 유지비 (원)<input type="number" id="m0_7" min="0" step="1" value="0" required=""></label></div></fieldset><fieldset><legend>무한잉크</legend><div class="grid"><label>본체 가격 (원)<input type="number" id="m1_0" min="0" step="1" value="219000" required=""></label><label>검정 소모품 가격 (원)<input type="number" id="m1_1" min="0" step="1" value="20000" required=""></label><label>기본 흑백 출력량 (면)<input type="number" id="m1_2" min="0" step="1" value="6000" required=""></label><label>교체용 흑백 출력량 (면)<input type="number" id="m1_3" min="1" step="1" value="6000" required=""></label><label>컬러 소모품 가격 (원)<input type="number" id="m1_4" min="0" step="1" value="42800" required=""></label><label>기본 컬러 출력량 (면)<input type="number" id="m1_5" min="0" step="1" value="8000" required=""></label><label>교체용 컬러 출력량 (면)<input type="number" id="m1_6" min="1" step="1" value="8000" required=""></label><label>기타 유지비 (원)<input type="number" id="m1_7" min="0" step="1" value="0" required=""></label></div></fieldset><fieldset><legend>흑백 레이저</legend><div class="grid"><label>본체 가격 (원)<input type="number" id="m2_0" min="0" step="1" value="105000" required=""></label><label>검정 소모품 가격 (원)<input type="number" id="m2_1" min="0" step="1" value="92000" required=""></label><label>기본 흑백 출력량 (면)<input type="number" id="m2_2" min="0" step="1" value="500" required=""></label><label>교체용 흑백 출력량 (면)<input type="number" id="m2_3" min="1" step="1" value="1000" required=""></label><label>기타 유지비 (원)<input type="number" id="m2_7" min="0" step="1" value="0" required=""></label></div></fieldset></div></details>
+<button type="submit">비용 계산</button> <button type="reset">초기화</button>
+</form>
+<h2>예상 지출액 비교</h2>
+<div id="result" aria-live="polite"><p>총 인쇄량: 1,800면 / 용지비: 18,000원</p><table><thead><tr><th>프린터</th><th>추가 소모품</th><th>예상 지출액</th></tr></thead><tbody><tr><td>일반 잉크젯</td><td>검정 7개 / 컬러 0세트</td><td>317,190원</td></tr><tr><td>무한잉크</td><td>검정 0개 / 컬러 0세트</td><td>237,000원</td></tr><tr><td>흑백 레이저</td><td>검정 2개 / 컬러 0세트</td><td>307,000원</td></tr></tbody></table><p><strong>최저 예상 지출액: 무한잉크 (237,000원)</strong></p></div>
+<p class="note">컬러 인쇄에도 흑백 인쇄와 동일한 양의 검정 잉크를 사용한다고 가정합니다. 컬러 잉크는 세트 단위로 계산하며 실제 색상별 소모량은 다릅니다. 용지비는 양면 비율에 따른 근사치입니다. 기타 유지비는 전체 사용기간 기준입니다. 잔존가치와 외부 인쇄비는 포함하지 않습니다.</p>
+<script>
+// 제품별 초기 입력값 (검토용)
+const models = [
+  ['일반 잉크젯',54190,35000,240,240,41000,200,200,0],
+  ['무한잉크',219000,20000,6000,6000,42800,8000,8000,0],
+  ['흑백 레이저',105000,92000,500,1000,0,0,1,0]
+];
+const labels = ['본체 가격 (원)','검정 소모품 가격 (원)',
+  '기본 흑백 출력량 (면)','교체용 흑백 출력량 (면)',
+  '컬러 소모품 가격 (원)','기본 컬러 출력량 (면)',
+  '교체용 컬러 출력량 (면)','기타 유지비 (원)'];
+const form = document.getElementById('form');
+const result = document.getElementById('result');
+models.forEach((m,i)=>{
+  const fs=document.createElement('fieldset');
+  fs.innerHTML='<legend>'+m[0]+'</legend><div class="grid"></div>';
+  labels.forEach((l,j)=>{
+    if(i===2 && j>=4 && j<=6) return;
+    const label=document.createElement('label');
+    label.textContent=l;
+    const input=document.createElement('input');
+    input.type='number'; input.id='m'+i+'_'+j;
+    input.min=(j===3||j===6)?1:0; input.step=1;
+    input.defaultValue=m[j+1]; input.required=true;
+    label.append(input); fs.querySelector('.grid').append(label);
+  });
+  document.getElementById('models').append(fs);
+});
+const val=id=>Number(document.getElementById(id).value);
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+// 실제 구매 단위로 올림 계산
+function calculate(){
+  if(!form.checkValidity()){result.textContent='입력값을 확인하세요.';return;}
+  const b=val('b')*12*val('y'), c=val('c')*12*val('y');
+  const paper=Math.ceil((b+c)*(1-val('duplex')/200))*val('paper');
+  const rows=models.map((m,i)=>{
+    if(i===2 && c>0)return {name:m[0],excluded:true};
+    const a=labels.map((_,j)=>document.getElementById('m'+i+'_'+j)
+      ?val('m'+i+'_'+j):m[j+1]);
+    const bn=Math.max(0,Math.ceil((b+c-a[2])/a[3]));
+    const cn=i===2?0:Math.max(0,Math.ceil((c-a[5])/a[6]));
+    return {name:m[0],bn,cn,cost:a[0]+bn*a[1]+cn*a[4]+paper+a[7]};
+  });
+  const min=Math.min(...rows.filter(r=>!r.excluded).map(r=>r.cost));
+  result.innerHTML='<p>총 인쇄량: '+(b+c).toLocaleString()+'면 / 용지비: '+won(paper)+'</p>'+
+    '<table><thead><tr><th>프린터</th><th>추가 소모품</th><th>예상 지출액</th></tr></thead><tbody>'+
+    rows.map(r=>r.excluded?'<tr><td>'+r.name+'</td><td colspan="2">컬러 인쇄 불가 — 비교 제외</td></tr>':
+      '<tr><td>'+r.name+'</td><td>검정 '+r.bn+'개 / 컬러 '+r.cn+'세트</td><td>'+won(r.cost)+'</td></tr>').join('')+
+    '</tbody></table><p><strong>최저 예상 지출액: '+rows.filter(r=>r.cost===min).map(r=>r.name).join(', ')+' ('+won(min)+')</strong></p>';
+}
+form.addEventListener('submit',e=>{e.preventDefault();calculate();});
+form.addEventListener('input',calculate);
+form.addEventListener('reset',()=>setTimeout(calculate,0));
+calculate();
+</script>
+
+
+</body></html>
