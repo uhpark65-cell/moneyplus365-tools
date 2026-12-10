@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- saved from url=(0043)file:///C:/Users/PC/Downloads/car-cost.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>자동차 보유·매각 비용 비교 계산기</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.6 system-ui,sans-serif;color:#243243;margin:0;padding:16px;background:#f5f7fa}
+main{max-width:760px;margin:auto;background:white;padding:20px;border-radius:12px}
+h1{font-size:24px}h2{font-size:19px;margin-top:24px}table{width:100%;border-collapse:collapse}
+td{padding:8px;border:1px solid #d5dce5}td:first-child{width:52%}td:last-child{width:14%}
+input{width:100%;min-width:0;font:inherit;padding:6px;border:1px solid #aab6c5;border-radius:4px}
+button{font:inherit;padding:10px 18px;border:1px solid #365e85;border-radius:6px;background:#365e85;color:white;cursor:pointer;margin-top:16px}
+output{font-weight:bold}#error{color:#a21b1b}a{color:#245d92}small{display:block}
+@media(max-width:420px){main{padding:12px}body{padding:6px}td{padding:5px}}
+</style>
+</head>
+<body><main>
+<h1>자동차 보유·매각 비용 비교 계산기</h1>
+<p>초기값은 비교 사례입니다. 실제 비용을 입력하세요. 왕복 이동 비용은 전체 이동 인원 기준으로 입력합니다.</p>
+<form id="calc">
+<h2>1. 연간 기본 유지비</h2>
+<table>
+<tbody><tr><td><label for="insurance">자동차보험료</label></td>
+<td><input id="insurance" type="number" min="0" step="any" value="650000" required=""></td><td>원</td></tr>
+<tr><td><label for="tax">자동차세</label></td>
+<td><input id="tax" type="number" min="0" step="any" value="250000" required=""></td><td>원</td></tr>
+<tr><td><label for="repair">정비비·소모품·검사비</label></td>
+<td><input id="repair" type="number" min="0" step="any" value="330000" required=""></td><td>원</td></tr>
+<tr><td><label for="parking">연간 고정 주차비</label></td>
+<td><input id="parking" type="number" min="0" step="any" value="0" required=""></td><td>원</td></tr>
+</tbody></table>
+<h2>2. 현재 자동차 이용 조건</h2>
+<table>
+<tbody><tr><td><label for="local">일상적인 월 이용 횟수</label></td>
+<td><input id="local" type="number" min="0" step="any" value="6" required=""></td><td>회</td></tr>
+<tr><td><label for="localKm">일상 왕복 이동거리</label></td>
+<td><input id="localKm" type="number" min="0" step="any" value="10" required=""></td><td>km</td></tr>
+<tr><td><label for="long">연간 장거리 이용 횟수</label></td>
+<td><input id="long" type="number" min="0" step="any" value="3" required=""></td><td>회</td></tr>
+<tr><td><label for="longKm">장거리 왕복 이동거리</label></td>
+<td><input id="longKm" type="number" min="0" step="any" value="400" required=""></td><td>km</td></tr>
+<tr><td><label for="eff">자가용 연비</label></td>
+<td><input id="eff" type="number" min="0" step="any" value="12" required=""></td><td>km/L</td></tr>
+<tr><td><label for="fuel">자가용 연료 단가</label></td>
+<td><input id="fuel" type="number" min="0" step="any" value="1800" required=""></td><td>원/L</td></tr>
+</tbody></table>
+<p>연간 총이동: <output id="trips">75회</output> / 총주행거리: <output id="km">1,920km</output></p>
+<h2>3. 자동차 매각 후 교통비</h2>
+<table>
+<tbody><tr><td><label for="taxi">월평균 택시 이용 횟수</label></td>
+<td><input id="taxi" type="number" min="0" step="any" value="3" required=""></td><td>회</td></tr>
+<tr><td><label for="taxiFare">택시 1회 왕복 비용</label></td>
+<td><input id="taxiFare" type="number" min="0" step="any" value="16000" required=""></td><td>원</td></tr>
+<tr><td><label for="busFare">대중교통 1회 왕복 비용</label></td>
+<td><input id="busFare" type="number" min="0" step="any" value="5000" required=""></td><td>원</td></tr>
+<tr><td><label for="rent">렌터카 1회 대여료·면책비</label></td>
+<td><input id="rent" type="number" min="0" step="any" value="120000" required=""></td><td>원</td></tr>
+<tr><td><label for="rentEff">렌터카 연비</label></td>
+<td><input id="rentEff" type="number" min="0" step="any" value="9" required=""></td><td>km/L</td></tr>
+<tr><td><label for="rentFuel">렌터카 연료 단가</label></td>
+<td><input id="rentFuel" type="number" min="0" step="any" value="1050" required=""></td><td>원/L</td></tr>
+</tbody></table>
+<p>월 대중교통 이용: <output id="bus">3회</output> / 연 렌터카 이용: <output id="rentCount">3회</output></p>
+<p>택시 외 일상 이동은 대중교통, 장거리 이동은 렌터카로 자동 적용합니다.</p>
+<p>연료 가격 확인: <a href="https://www.opinet.co.kr/" target="_blank" rel="noopener">오피넷</a></p>
+<h2>4. 비용 비교 결과</h2>
+<p id="error" role="alert"></p>
+<div id="results" aria-live="polite"><table>
+<tbody><tr><td>자동차 보유 연간 비용</td><td><output id="own">1,518,000원</output></td></tr>
+<tr><td>자동차 매각 후 연간 교통비</td><td><output id="alt">1,256,000원</output></td></tr>
+<tr><td>연간 비용 차이</td><td><output id="diff">262,000원 절감</output></td></tr>
+<tr><td>월평균 비용 차이</td><td><output id="month">21,833원 절감</output></td></tr>
+<tr><td>자동차 1회 이용당 평균 비용</td><td><output id="average">20,240원</output></td></tr>
+</tbody></table><p id="verdict">현재 조건에서는 매각 후 연간 지출이 더 적습니다.</p></div>
+<button type="reset">초기값으로 다시 계산하기</button>
+</form>
+<p><small>감가상각, 매각대금, 양쪽에 동일한 통행료와 주차비는 제외합니다. 서로 다른 추가 비용은 해당 비용에 반영하세요. 1회 평균 비용은 연간 보유비를 전체 이용 횟수로 나눈 값입니다.</small></p>
+</main>
+<script>
+const form=document.getElementById('calc');
+const el=id=>document.getElementById(id);
+const n=id=>Number(el(id).value);
+const put=(id,v)=>el(id).textContent=v;
+const won=v=>Math.round(v).toLocaleString('ko-KR')+'원';
+function calculate(){
+ const local=n('local'), taxi=n('taxi'), long=n('long');
+ const trips=local*12+long, km=local*12*n('localKm')+long*n('longKm');
+ const valid=form.checkValidity() && taxi<=local && n('eff')>0 && n('rentEff')>0;
+ el('results').hidden=!valid;
+ put('error',valid?'':'모든 비용은 0 이상, 연비는 0 초과, 택시 횟수는 일상 이동 횟수 이하여야 합니다.');
+ put('trips',trips.toLocaleString('ko-KR')+'회');
+ put('km',km.toLocaleString('ko-KR')+'km');
+ put('bus',Math.max(0,local-taxi)+'회');put('rentCount',long+'회');
+ if(!valid)return;
+ const own=n('insurance')+n('tax')+n('repair')+n('parking')+km/n('eff')*n('fuel');
+ const alt=taxi*12*n('taxiFare')+(local-taxi)*12*n('busFare')+
+ long*n('rent')+long*n('longKm')/n('rentEff')*n('rentFuel');
+ const diff=own-alt, label=diff>=0?' 절감':' 추가 부담';
+ put('own',won(own));put('alt',won(alt));
+ put('diff',won(Math.abs(diff))+label);put('month',won(Math.abs(diff)/12)+label);
+ put('average',trips?won(own/trips):'이용 없음');
+ put('verdict',diff>0?'현재 조건에서는 매각 후 연간 지출이 더 적습니다.':diff<0?'현재 조건에서는 자동차 보유 시 연간 지출이 더 적습니다.':'두 조건의 연간 지출이 같습니다.');
+}
+form.addEventListener('input',calculate);
+form.addEventListener('reset',()=>setTimeout(calculate,0));
+form.addEventListener('submit',e=>e.preventDefault());
+calculate();
+</script>
+</body></html>
