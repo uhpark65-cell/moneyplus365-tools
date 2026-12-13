@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- saved from url=(0055)file:///C:/Users/PC/Downloads/insurance-cost%20(1).html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실손보험료 및 의료비 부담 비교 계산기</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;padding:16px;background:#f5f7fa;color:#243243;
+ font:16px/1.65 system-ui,sans-serif}
+main {max-width:760px;margin:auto;background:white;border-radius:12px;padding:16px}
+h3 {font-size:23px;margin-top:0} h4 {font-size:18px;margin:24px 0 10px}
+input,select,button {font:inherit;padding:7px;border:1px solid #aab6c5;border-radius:5px;max-width:100%}
+button {background:#365e85;color:white;cursor:pointer;margin-top:16px}
+td {overflow-wrap:anywhere;font-size:14px} p {margin:12px 0}
+@media(max-width:480px){body{padding:6px}main{padding:8px}td{padding:5px!important}}
+</style>
+</head>
+<body><main>
+<!-- 계산기 시작 -->
+<div id="mp-ins-calc" style="border:1px solid #ccd5df;padding:16px;border-radius:8px;">
+<h3>실손보험료 및 의료비 부담 비교 계산기</h3>
+<p>기본값: 60대 여성 공개 사례, 할인특약 3개 적용</p>
+<p>가입 세대 <select id="mp-gen"><option value="1">1세대</option><option value="2">2세대</option></select></p>
+<p>기존 월 보험료 (원) <input id="mp-old" type="number" min="0" value="176982" style="width:120px;"></p>
+<p>할인특약 월 보험료 (원) <input id="mp-opt" type="number" min="0" value="111499" style="width:120px;"></p>
+<p>5세대 월 보험료 (할인 전, 원) <input id="mp-new" type="number" min="0" value="43241" style="width:120px;"></p>
+<p>5세대 할인조건 <select id="mp-disc"><option value="0.5">최초 3년 50% 할인</option><option value="1">정상 보험료</option></select></p>
+<p>기존 입원 자기부담률 <select id="mp-rate"><option value="0">0%</option><option value="0.1">10%</option><option value="0.2">20%</option></select></p>
+<p>연간 비중증 비급여 입원의료비 (만 원) <input id="mp-med" type="number" min="0" max="1000" value="300" style="width:100px;"></p>
+<p><input id="mp-range" type="range" min="0" max="1000" step="10" value="300" style="width:100%;"></p>
+<p>미래 의료비 예측이 아닌 동일한 의료비 발생 조건의 비교입니다.</p>
+<div id="mp-result" aria-live="polite"><h4>연간 보험료 및 절감액</h4><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">구분</td><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">연간 보험료</td><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">기존 대비 절감액</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">기존 유지</td><td style="border:1px solid #ccc;padding:7px;">212.4만 원</td><td style="border:1px solid #ccc;padding:7px;">—</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">할인특약</td><td style="border:1px solid #ccc;padding:7px;">133.8만 원</td><td style="border:1px solid #ccc;padding:7px;">78.6만 원</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">5세대 전환</td><td style="border:1px solid #ccc;padding:7px;">25.9만 원</td><td style="border:1px solid #ccc;padding:7px;">186.4만 원</td></tr></tbody></table><h4>동일한 의료비 발생 시 부담 비교</h4><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">구분</td><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">자기부담률</td><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">의료비 부담</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">기존 유지</td><td style="border:1px solid #ccc;padding:7px;">0%</td><td style="border:1px solid #ccc;padding:7px;">0만 원</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">할인특약</td><td style="border:1px solid #ccc;padding:7px;">20%</td><td style="border:1px solid #ccc;padding:7px;">60만 원</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">5세대 전환</td><td style="border:1px solid #ccc;padding:7px;">50%</td><td style="border:1px solid #ccc;padding:7px;">150만 원</td></tr></tbody></table><h4>연간 총부담액 비교</h4><p><b>기존 유지 — 212.4만 원</b></p><div style="display:flex;height:22px;"><div style="background:#6685a6;width:100%;"></div><div style="background:#d5a05b;width:0%;"></div></div><p>보험료 212.4만 원 + 의료비 0만 원</p><p><b>할인특약 — 193.8만 원</b></p><div style="display:flex;height:22px;"><div style="background:#6685a6;width:63.00019210993209%;"></div><div style="background:#d5a05b;width:28.251460600513045%;"></div></div><p>보험료 133.8만 원 + 의료비 60만 원</p><p><b>5세대 전환 — 175.9만 원</b></p><div style="display:flex;height:22px;"><div style="background:#6685a6;width:12.216214078267846%;"></div><div style="background:#d5a05b;width:70.62865150128262%;"></div></div><p>보험료 25.9만 원 + 의료비 150만 원</p><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">구분</td><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">기존 대비 총부담 변화</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">할인특약</td><td style="border:1px solid #ccc;padding:7px;">18.6만 원 절감</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">5세대 전환</td><td style="border:1px solid #ccc;padding:7px;">36.4만 원 절감</td></tr></tbody></table><h4>보험료 절감 효과가 사라지는 기준 (연간 보험금 감소액)</h4><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">할인특약</td><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">5세대 전환</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">78.6만 원</td><td style="border:1px solid #ccc;padding:7px;">186.4만 원</td></tr></tbody></table><h4>비중증 비급여 입원의료비 기준 손익분기점 (5세대 자기부담률 50%)</h4><table style="width:100%;border-collapse:collapse;"><tbody><tr><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">할인특약</td><td style="border:1px solid #ccc;padding:7px;background:#eef3f7;font-weight:bold;">5세대 전환</td></tr><tr><td style="border:1px solid #ccc;padding:7px;">392.9만 원</td><td style="border:1px solid #ccc;padding:7px;">372.9만 원</td></tr></tbody></table></div>
+<button id="mp-reset" type="button">기본값으로 초기화</button>
+<p>세 보험에서 모두 보장하는 입원치료만 가정합니다. 보장 제외, 통원 공제, 보상한도, 갱신 및 할증은 반영하지 않습니다. 의료비 입력 범위는 0~1,000만 원이며 실제 보상한도를 뜻하지 않습니다. 할인특약 자기부담률은 20%로 가정합니다.</p>
+</div>
+<script>
+(function(){
+  const el = id => document.getElementById('mp-'+id);
+  const num = id => Math.max(0, Number(el(id).value)||0);
+  const fmt = v => (v/10000).toLocaleString('ko-KR',
+    {maximumFractionDigits:1})+'만 원';
+  const names = ['기존 유지','할인특약','5세대 전환'];
+  function tbl(headers, rows){
+    return '<table style="width:100%;border-collapse:collapse;">'+
+      [headers,...rows].map((row,i)=>'<tr>'+row.map(v=>
+      '<td style="border:1px solid #ccc;padding:7px;'+
+      (i===0?'background:#eef3f7;font-weight:bold;':'')+'">'+v+
+      '</td>').join('')+'</tr>').join('')+'</table>';
+  }
+  function calc(){
+    const p=[num('old')*12,num('opt')*12,num('new')*12*num('disc')];
+    const r=[num('rate'),0.2,0.5];
+    const m=Math.min(1000,num('med'))*10000;
+    const c=r.map(x=>x*m), t=p.map((x,i)=>x+c[i]);
+    const saving=i=>p[0]-p[i];
+    const threshold=i=>saving(i)<=0?'절감액 없음':
+      r[i]===r[0]?'자기부담률 차이 없음':
+      saving(i)/(r[i]-r[0])>10000000?'1,000만 원 초과':
+      fmt(saving(i)/(r[i]-r[0]));
+    let out='<h4>연간 보험료 및 절감액</h4>'+tbl(
+      ['구분','연간 보험료','기존 대비 절감액'],
+      names.map((x,i)=>[x,fmt(p[i]),i?fmt(saving(i)):'—']));
+    out+='<h4>동일한 의료비 발생 시 부담 비교</h4>'+tbl(
+      ['구분','자기부담률','의료비 부담'],
+      names.map((x,i)=>[x,Math.round(r[i]*100)+'%',fmt(c[i])]));
+    out+='<h4>연간 총부담액 비교</h4>';
+    const max=Math.max(1,...t);
+    names.forEach((x,i)=>{
+      out+='<p><b>'+x+' — '+fmt(t[i])+'</b></p>'+
+        '<div style="display:flex;height:22px;">'+
+        '<div style="background:#6685a6;width:'+p[i]/max*100+'%;"></div>'+
+        '<div style="background:#d5a05b;width:'+c[i]/max*100+'%;"></div></div>'+
+        '<p>보험료 '+fmt(p[i])+' + 의료비 '+fmt(c[i])+'</p>';
+    });
+    out+=tbl(['구분','기존 대비 총부담 변화'],[1,2].map(i=>
+      [names[i],fmt(Math.abs(t[0]-t[i]))+(t[0]>=t[i]?' 절감':' 증가')]));
+    out+='<h4>보험료 절감 효과가 사라지는 기준 (연간 보험금 감소액)</h4>'+
+      tbl(['할인특약','5세대 전환'],[[1,2].map(i=>
+      saving(i)>0?fmt(saving(i)):'절감액 없음')]);
+    out+='<h4>비중증 비급여 입원의료비 기준 손익분기점 '+
+      '(5세대 자기부담률 50%)</h4>'+tbl(['할인특약','5세대 전환'],
+      [[threshold(1),threshold(2)]]);
+    el('result').innerHTML=out;
+  }
+  function defaults(){
+    const first=el('gen').value==='1';
+    el('old').value=first?176982:126773;
+    el('opt').value=first?111499:92544;
+    el('rate').value=first?0:0.2;
+    calc();
+  }
+  el('gen').addEventListener('change',defaults);
+  ['old','opt','new','disc','rate'].forEach(id=>
+    el(id).addEventListener('input',calc));
+  el('med').addEventListener('input',()=>{
+    if(num('med')>1000)el('med').value=1000;
+    el('range').value=num('med');calc();
+  });
+  el('range').addEventListener('input',()=>{
+    el('med').value=el('range').value;calc();
+  });
+  el('reset').addEventListener('click',()=>{
+    el('gen').value='1';el('new').value=43241;el('disc').value=0.5;
+    el('med').value=300;el('range').value=300;defaults();
+  });
+  calc();
+})();
+</script>
+<!-- 계산기 끝 -->
+</main>
+</body></html>
