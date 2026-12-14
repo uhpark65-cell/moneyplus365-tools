@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)file:///C:/Users/PC/Downloads/housing-pension-inflation%20(1).html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>주택연금 물가 상승률별 경제성 비교</title>
+<style>
+body{font:16px/1.6 system-ui,sans-serif;color:#263746;margin:20px auto;padding:0 16px;max-width:800px}h1{font-size:25px}h2{font-size:19px}fieldset{border:1px solid #ccd8e3;border-radius:8px;margin:14px 0;padding:14px}label{display:block;margin:8px 0}input,select,button{font:inherit}input[type=number],select{width:100%;padding:8px;box-sizing:border-box;border:1px solid #aab9c7;border-radius:5px}input[type=radio]{margin-right:5px}.choices{display:flex;flex-wrap:wrap;gap:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border:1px solid #ccd8e3;padding:8px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#edf3f8}button{background:#245e91;color:white;border:0;padding:12px;border-radius:6px;width:100%;cursor:pointer}.note{font-size:14px;color:#536477}.result{border:1px solid #ccd8e3;padding:12px;border-radius:8px;margin-top:15px}a{color:#245e91}
+</style>
+</head>
+<body>
+<h1>주택연금 물가 상승률별 경제성 비교</h1>
+<fieldset><legend>보유 주택가격</legend><div class="choices"><label><input type="radio" name="house" value="3">3억 원</label><label><input type="radio" name="house" value="5" checked="">5억 원</label><label><input type="radio" name="house" value="7">7억 원</label><label><input type="radio" name="house" value="9">9억 원</label></div></fieldset><label>가입 연령<select id="age"><option>60</option><option selected="">65</option><option>70</option><option>75</option></select></label><div class="grid"><label>종신정액형 (만 원)<input id="life" type="number" min="0" step="0.1" value="126.4"></label><label>정기증가형 최초 월 수령액 (만 원)<input id="grow" type="number" min="0" step="0.1" value="106.4"></label></div><p class="note">정액형은 2026년 월지급금 참고표 기준입니다. 정기증가형 자동 입력값은 과거 공사 안내 사례의 비율(약 84.2%)을 적용한 비교용 가정값이며 2026년 공식 지급액이 아닙니다. 실제 금액은 <a href="https://www.hf.go.kr/ko/sub03/sub03_02_02.do" target="_blank" rel="noopener">공사 예상연금 조회</a>에서 확인하여 수정할 수 있습니다.</p><fieldset><legend>연평균 물가 상승률</legend><div class="choices"><label><input type="radio" name="infl" value="1">1%</label><label><input type="radio" name="infl" value="1.5">1.5%</label><label><input type="radio" name="infl" value="2" checked="">2%</label></div></fieldset><fieldset><legend>비교 기간</legend><div class="choices"><label><input type="radio" name="years" value="10">10년</label><label><input type="radio" name="years" value="20">20년</label><label><input type="radio" name="years" value="30" checked="">30년</label></div></fieldset><label>표시 간격<select id="step"><option value="5">5년 단위</option><option value="1">1년 단위</option></select></label><button id="go">비교 계산하기</button><div id="out" class="result" aria-live="polite"><h2>기간별 월 수령액과 실질 구매력</h2><p class="note">단위: 만 원/월</p><table><tbody><tr><th rowspan="2">경과</th><th colspan="2">정액형</th><th colspan="2">정기증가형</th></tr><tr><th>수령액</th><th>실질액</th><th>수령액</th><th>실질액</th></tr><tr><td>0년</td><td>126.4</td><td>126.4</td><td>106.4</td><td>106.4</td></tr><tr><td>5년</td><td>126.4</td><td>114.5</td><td>111.2</td><td>100.7</td></tr><tr><td>10년</td><td>126.4</td><td>103.7</td><td>121.4</td><td>99.6</td></tr><tr><td>15년</td><td>126.4</td><td>93.9</td><td>132.6</td><td>98.5</td></tr><tr><td>20년</td><td>126.4</td><td>85.1</td><td>138.6</td><td>93.2</td></tr><tr><td>25년</td><td>126.4</td><td>77</td><td>151.3</td><td>92.2</td></tr><tr><td>30년</td><td>126.4</td><td>69.8</td><td>165.2</td><td>91.2</td></tr></tbody></table><p class="note">정기증가형 최초 금액은 공식 조회값을 직접 입력하지 않은 경우 비교용 가정값입니다. 실질액은 가입 당시 물가 기준입니다. 정기증가형은 3년마다 4.5% 증액됩니다.</p></div>
+<script>
+const rates={"3": [63.2, 75.8, 92.3, 114.3], "5": [105.3, 126.4, 153.9, 190.6], "7": [147.5, 177, 215.5, 266.9], "9": [189.6, 227.6, 277, 343.1]};
+const ages=[60,65,70,75];
+const el=id=>document.getElementById(id);
+const num=id=>el(id).value.trim()===''?NaN:Number(el(id).value);
+const fmt=n=>n.toLocaleString('ko-KR',{maximumFractionDigits:1});
+const money=n=>{let v=Math.round(n);return v>=10000?Math.floor(v/10000)+'억 '+(v%10000?fmt(v%10000)+'만 원':'원'):fmt(v)+'만 원';};
+const pick=n=>Number(document.querySelector('input[name="'+n+'"]:checked').value);
+function reset(){el('life').value=rates[pick('house')][ages.indexOf(num('age'))];el('grow').value=(Number(el('life').value)*1539150/1828250).toFixed(1);run();}
+function run(){const a=num('life'),b=num('grow'),r=pick('infl')/100,y=pick('years');
+if(!Number.isFinite(a)||a<0||!Number.isFinite(b)||b<0){el('out').textContent='동일 조건의 정기증가형 최초 월 수령액을 입력하면 비교 결과가 표시됩니다.';return;}
+let t='<h2>기간별 월 수령액과 실질 구매력</h2><p class="note">단위: 만 원/월</p><table><tr><th rowspan="2">경과</th><th colspan="2">정액형</th><th colspan="2">정기증가형</th></tr><tr><th>수령액</th><th>실질액</th><th>수령액</th><th>실질액</th></tr>';
+for(let i=0;i<=y;i+=num('step')){let g=b*1.045**Math.floor(i/3),f=(1+r)**i;t+=`<tr><td>${i}년</td><td>${fmt(a)}</td><td>${fmt(a/f)}</td><td>${fmt(g)}</td><td>${fmt(g/f)}</td></tr>`;}
+el('out').innerHTML=t+'</table><p class="note">정기증가형 최초 금액은 공식 조회값을 직접 입력하지 않은 경우 비교용 가정값입니다. 실질액은 가입 당시 물가 기준입니다. 정기증가형은 3년마다 4.5% 증액됩니다.</p>';}
+document.querySelectorAll('input[name=house],#age').forEach(x=>x.addEventListener('change',reset));
+document.querySelectorAll('input:not([name=house]),#step').forEach(x=>x.addEventListener('change',run));el('go').onclick=run;reset();
+</script>
+
+</body></html>
