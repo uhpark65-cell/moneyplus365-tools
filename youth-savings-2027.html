@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- saved from url=(0059)file:///C:/Users/PC/Downloads/youth-savings-2027%20(1).html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>청년미래적금 만기 수령액 계산기 | 머니플러스365</title>
+<style>
+* {box-sizing:border-box} body {margin:0;background:#f5f7fa;color:#243244;
+font:16px/1.65 system-ui,sans-serif} main {max-width:760px;margin:20px auto;
+padding:24px;background:white;border:1px solid #dce2e9;border-radius:12px}
+h1 {font-size:25px;line-height:1.4;margin:0 0 8px} h2 {font-size:19px;margin:24px 0 12px}
+label {display:block;font-weight:600;margin:12px 0 5px}
+select,input[type=number] {width:100%;padding:11px;border:1px solid #aab7c5;
+border-radius:6px;background:white;color:inherit;font:inherit}
+input[type=range] {width:100%;accent-color:#245e91}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cell {border:1px solid #dce2e9;border-radius:8px;padding:14px;min-width:0}
+.cell span {display:block;font-size:14px;color:#526174}
+.cell strong {display:block;font-size:21px;overflow-wrap:anywhere}
+.hero {background:#245e91;color:white;text-align:center;padding:20px;
+border-radius:8px;margin:16px 0}.hero strong {display:block;font-size:30px}
+.line {display:flex;justify-content:space-between;gap:12px;padding:12px 0;
+border-bottom:1px solid #e0e5eb}.line strong {text-align:right}
+.extra {color:#087443;font-size:20px}.note {font-size:13px;color:#526174}
+button {width:100%;background:#245e91;color:white;border:0;border-radius:6px;
+padding:12px;font:inherit;font-weight:bold;margin-top:18px;cursor:pointer}
+a {color:#245e91} @media(max-width:480px){main{margin:0;padding:16px;border:0}
+.cell{padding:10px}.cell strong{font-size:17px}.hero strong{font-size:26px}}
+</style>
+</head>
+<body><main>
+<h1>청년미래적금 만기 수령액 계산기</h1>
+<p class="note">머니플러스365 · 3년 만기 기준 예상 금액</p>
+<form id="form">
+<label for="year">가입 기준 연도</label>
+<select id="year"><option value="2026">2026년 기준</option>
+<option value="2027" selected="">2027년 확대안 (예상)</option></select>
+<label for="type">가입 유형</label><select id="type"><option value="6">일반형 (6%)</option><option value="15">우대형 (15%)</option><option value="25">지방 중소기업 우대형 (25%)</option></select>
+<p id="notice" class="note">2027년 확대안에 따른 예상 계산입니다.</p>
+<label for="amount">월 저축금액 (만 원)</label>
+<input id="amount" type="number" min="0.1" max="50" step="0.1" value="50" required="">
+<input id="range" type="range" min="0.1" max="50" step="0.1" value="50" aria-label="월 저축금액 조절">
+<div class="grid"><div>
+<label for="rate">청년미래적금 금리 (%)</label>
+<input id="rate" type="number" min="5" max="8" step="0.1" value="7" required="">
+</div><div>
+<label for="normal">일반 적금 비교금리 (%)</label>
+<input id="normal" type="number" min="0" max="30" step="0.1" value="4" required="">
+</div></div>
+<button type="submit">만기 수령액 및 추가 혜택 계산</button>
+</form>
+<section aria-live="polite" id="result">
+<h2>3년간 적립 결과</h2>
+<div class="grid">
+<div class="cell"><span>본인 저축액</span><strong id="principal">18,000,000원</strong></div>
+<div class="cell"><span>정부 기여금</span><strong id="support">1,080,000원</strong></div>
+<div class="cell"><span>청년미래적금 이자 (비과세)</span><strong id="interest">2,021,250원</strong></div>
+<div class="cell"><span>일반 적금 세후 이자</span><strong id="ordinary">939,060원</strong></div>
+</div>
+<div class="hero">청년미래적금 예상 만기 수령액<strong id="total">21,101,250원</strong></div>
+<div class="line">일반 적금 만기 수령액<strong id="normalTotal">18,939,060원</strong></div>
+<div class="line"><b>일반 적금 대비 추가 혜택</b><strong class="extra" id="extra">2,162,190원</strong></div>
+</section>
+<p id="error" role="alert" hidden="">입력 범위를 확인해 주세요.</p>
+<p class="note">매월 같은 금액을 36개월 납입하는 단리 적금 모형입니다.
+본인 납입금에는 입력 금리, 정부 기여금에는 기본금리 연 5%를 적용합니다.
+기여금은 본인 납입 다음 달에 적립되는 것으로 가정하여 이자를 추정합니다.
+실제 기여금 입금일, 은행별 금리 및 우대조건에 따라 만기 금액은 달라집니다.
+일반 적금은 이자소득세 15.4%를 적용합니다. 가입 자격과 만기 지급 요건 충족을 전제로 합니다.</p>
+<p class="note">2027년 확대안은 기여금 비율만 변경하고 나머지 금리 및 적립 조건은
+2026년과 동일하다고 가정한 비교입니다. 기존 가입자의 소급 적용 및 세부 시행 조건은
+공식 안내를 확인하세요.</p>
+<p class="note">자료: <a href="https://fsc.go.kr/no010101/87820" target="_blank" rel="noopener">금융위원회 2026년 가입 안내</a> ·
+<a href="https://fsc.go.kr/po010106/87726" target="_blank" rel="noopener">2027년 개편 안내</a> ·
+<a href="https://img.shinhan.com/sbank2016/seol/20260602000000540002LC000030.PDF#page=10" target="_blank" rel="noopener">은행 상품설명서</a></p>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+function types() {
+  const future = el('year').value === '2027';
+  el('type').innerHTML = future ?
+    '<option value="6">일반형 (6%)</option><option value="15">우대형 (15%)</option>' +
+    '<option value="25">지방 중소기업 우대형 (25%)</option>' :
+    '<option value="6">일반형 (6%)</option><option value="12">우대형 (12%)</option>' +
+    '<option value="0">정부 기여금 없이 비과세 적용</option>';
+  el('notice').textContent = future ? '2027년 확대안에 따른 예상 계산입니다.' :
+    '2026년 가입 유형별 기여금 비율을 적용합니다.';
+}
+function update() {
+  const valid = el('form').checkValidity();
+  el('result').hidden = !valid;
+  el('error').hidden = valid;
+  if (!valid) return;
+  const p = Number(el('amount').value) * 10000;
+  const r = Number(el('rate').value) / 100;
+  const n = Number(el('normal').value) / 100;
+  const k = Number(el('type').value) / 100;
+  const principal = p * 36;
+  const support = principal * k;
+  const interest = p * 666 * r / 12 + p * k * 630 * .05 / 12;
+  const ordinary = p * 666 * n / 12 * .846;
+  const values = {principal, support, interest, ordinary,
+    total: principal + support + interest,
+    normalTotal: principal + ordinary, extra: support + interest - ordinary};
+  for (const [id, value] of Object.entries(values)) el(id).textContent = won(value);
+}
+el('year').addEventListener('change', () => {types(); update();});
+el('range').addEventListener('input', () => {el('amount').value = el('range').value; update();});
+el('amount').addEventListener('input', () => {el('range').value = el('amount').value;});
+el('form').addEventListener('input', update);
+el('form').addEventListener('submit', e => {e.preventDefault(); update();});
+types(); update();
+</script>
+
+</body></html>
